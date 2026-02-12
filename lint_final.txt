@@ -1,0 +1,66 @@
+﻿
+> temenin-app@0.0.0 lint
+> eslint .
+
+
+C:\Users\Dell\OneDrive\Desktop\data ngoding\stitch_temenin_pricing_packages\temenin-app\src\components\TermsModal.tsx
+  10:7  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\Dell\OneDrive\Desktop\data ngoding\stitch_temenin_pricing_packages\temenin-app\src\components\TermsModal.tsx:10:7
+   8 |   useEffect(() => {
+   9 |     if (!mounted) {
+> 10 |       setMounted(true);
+     |       ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  11 |     }
+  12 |     // Always show modal for now as per request
+  13 |     const timer = setTimeout(() => setIsOpen(true), 1000);  react-hooks/set-state-in-effect
+  15:6  warning  React Hook useEffect has a missing dependency: 'mounted'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           react-hooks/exhaustive-deps
+
+C:\Users\Dell\OneDrive\Desktop\data ngoding\stitch_temenin_pricing_packages\temenin-app\src\pages\AdminPage.tsx
+   63:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   64:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   65:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   66:48  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  221:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Dell\OneDrive\Desktop\data ngoding\stitch_temenin_pricing_packages\temenin-app\src\pages\ChatPage.tsx
+  48:29  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\Dell\OneDrive\Desktop\data ngoding\stitch_temenin_pricing_packages\temenin-app\src\pages\ChatPage.tsx:48:29
+  46 |
+  47 |     const userMessage: Message = {
+> 48 |       id: `msg-${Math.floor(Math.random() * 1000000)}`,
+     |                             ^^^^^^^^^^^^^ Cannot call impure function
+  49 |       senderId: 'user-1',
+  50 |       senderType: 'user',
+  51 |       content: newMessage,  react-hooks/purity
+
+C:\Users\Dell\OneDrive\Desktop\data ngoding\stitch_temenin_pricing_packages\temenin-app\src\pages\PricingPage.tsx
+  37:7  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\Dell\OneDrive\Desktop\data ngoding\stitch_temenin_pricing_packages\temenin-app\src\pages\PricingPage.tsx:37:7
+  35 |     const vibe = searchParams.get('vibe');
+  36 |     if (vibe && vibe !== activeVibe) {
+> 37 |       setActiveVibe(vibe);
+     |       ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  38 |     }
+  39 |   }, [searchParams]);
+  40 |  react-hooks/set-state-in-effect
+  39:6  warning  React Hook useEffect has a missing dependency: 'activeVibe'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               react-hooks/exhaustive-deps
+
+Ô£û 10 problems (8 errors, 2 warnings)
+

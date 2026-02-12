@@ -1,0 +1,11 @@
+﻿
+> temenin-app@0.0.0 lint
+> eslint .
+
+
+C:\Users\Dell\OneDrive\Desktop\data ngoding\stitch_temenin_pricing_packages\temenin-app\src\pages\ChatPage.tsx
+  67:9  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/purity')
+
+Ô£û 1 problem (0 errors, 1 warning)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+

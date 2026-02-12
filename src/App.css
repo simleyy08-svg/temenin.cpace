@@ -1,0 +1,4 @@
+/* Clean up Vite default styles to avoid layout conflicts */
+#root {
+  width: 100%;
+}
